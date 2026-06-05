@@ -74,17 +74,14 @@ WSGI_APPLICATION = 'urlshortener.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'urlshortener',
-        'USER': 'postgres',
-        'PASSWORD': 'bhupendrA@983723',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
-}
+import dj_database_url
 
+DATABASES = {
+    'default': dj_database_url.config(
+        default='postgresql://url_shortener_db_37mr_user:WOm0zsxstW9XLsHjRpFXMJv9jEgN7l1P@dpg-d8h9tidckfvc73dpag30-a/url_shortener_db_37mr',
+        conn_max_age=600
+    )
+}
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -121,5 +118,5 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 import os
-
+import dj_database_url
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
